@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude 历史导入",
+    "description": "在设置左侧的「Claude 历史导入」中选择 Claude ZIP 分包或 conversations.json，预检后导入已注册工作区；frames 分包中的工件清单也可导入并在原始档案中查看。原始档案保存在 DSH 主机本机；停用插件不会删除已导入的会话或档案。"
+  }
+}

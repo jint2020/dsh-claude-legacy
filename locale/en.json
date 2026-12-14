@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude history import",
+    "description": "Open Claude history import in Settings to review Claude ZIP parts or conversations.json and import them into a registered workspace. The Artifact index from the frames shard can be imported and browsed with the originals. Originals stay on the DSH host; disabling the plugin does not delete imported sessions or archives."
+  }
+}

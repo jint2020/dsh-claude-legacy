@@ -1,0 +1,3 @@
+- insert:
+    - id: claude-history-import
+      name: '@local/claude-history-import'
