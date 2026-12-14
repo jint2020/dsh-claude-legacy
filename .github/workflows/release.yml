@@ -1,0 +1,74 @@
+name: Release
+
+# Pushing a tag such as v0.2.1 tests the code, checks that the tag matches the
+# version in package.json, packs the plugin and publishes a GitHub Release with
+# the installable archive attached. Running again for an existing tag replaces
+# the archive and keeps the release notes.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to package and publish (for example v0.2.1)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Package and publish
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out the tagged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run the tests
+        run: npm test
+      - name: Check that the tag matches package.json
+        run: |
+          if ! echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::Not a version tag: $TAG"; exit 1
+          fi
+          VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::Tag $TAG does not match package.json version $VERSION"; exit 1
+          fi
+          echo "Releasing $TAG"
+      - name: Pack the plugin
+        run: |
+          # npm names the archive after the package name and version; derive the
+          # same name instead of depending on npm's output format.
+          FILE="$(node -p "const p = require('./package.json'); p.name.replace('@', '').replace('/', '-') + '-' + p.version + '.tgz'")"
+          npm pack --ignore-scripts
+          test -f "$FILE"
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${TAG#v}"
+          NOTES="$(mktemp)"
+          cat > "$NOTES" <<EOF
+          ## 安装
+
+          下载下方的 \`$FILE\`，在 DSH 的「插件 → 添加插件」中选择它并启用，然后在「设置 → Claude 历史导入」中使用。
+          EOF
+          if gh release view "$TAG" --json name >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --clobber
+          else
+            gh release create "$TAG" "$FILE" --verify-tag --title "Claude 历史导入 $VERSION" --generate-notes --notes-file "$NOTES"
+          fi

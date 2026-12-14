@@ -75,3 +75,18 @@ ELECTRON_RUN_AS_NODE=1 '/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSe
 ```
 
 不带参数使用合成数据。也可显式传入 Claude 导出目录做对账；测试使用隔离临时存储，不碰当前 DSH 会话库，也不打印对话正文。
+
+## 开发与发版
+
+仓库带有两个 GitHub Actions 工作流（`.github/workflows/`）：
+
+- **CI**：向 `main` 推送代码或提交 Pull Request 时，自动运行 `npm test` 并检查安装包的文件清单。
+- **Release**：推送 `v` 开头的版本标签（例如 `v0.2.1`）时，自动运行测试、核对标签与 `package.json` 的版本一致，然后打包并创建 GitHub Release，附上可安装的 `.tgz`。
+
+发版步骤：
+
+1. 修改 `package.json` 中的 `version`。
+2. 提交并推送到 `main`。
+3. 执行 `git tag v<版本号>` 并推送该标签：`git push origin v<版本号>`。
+
+标签与 `package.json` 的版本不一致时，发版会失败并提示原因。在仓库的 Actions 页面也可以手动对已有标签重新运行 Release，它会替换该版本的安装包，保留原有的发布说明。
