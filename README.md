@@ -1,12 +1,12 @@
 # Claude 历史导入 · Claude history import
 
-源码与下载：<https://github.com/jint2020/claude-history-import>
+源码与下载：<https://github.com/jint2020/dsh-claude-legacy>
 
 将 Claude 网页导出迁入 **DSH 原生会话**。导入在本机 DSH 主机执行，不调用 Claude、DeepSeek 或其他模型，不下载 manifest 里的链接，也不需要向量数据库。
 
 ## 安装与使用
 
-1. 获取插件：从 [GitHub 发布页](https://github.com/jint2020/claude-history-import/releases) 下载 `local-claude-history-import-<版本>.tgz`，或者克隆仓库后使用仓库目录。在 DSH 的 **插件 → 添加插件** 中选择下载的压缩包或仓库目录，确认安装并启用。
+1. 获取插件：从 [GitHub 发布页](https://github.com/jint2020/dsh-claude-legacy/releases) 下载 `local-claude-history-import-<版本>.tgz`，或者克隆仓库后使用仓库目录。在 DSH 的 **插件 → 添加插件** 中选择下载的压缩包或仓库目录，确认安装并启用。
 
    此版面向 **DSH 0.3.0-rc.1 及之后的 0.3.x 版本**。它改用了 DSH 0.3 的会话创建接口，不能再用于 0.2.x；在 0.2.2 上请使用 0.1.x 版本。
 2. 用 DSH 所有者身份，从左下角打开 **设置 → Claude 历史导入**。这是设置弹窗左侧的一级项，不在“插件”设置的子菜单里；共享访客看不到此入口。

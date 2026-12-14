@@ -1,16 +1,16 @@
 {
   "name": "@local/claude-history-import",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jint2020/claude-history-import.git",
+    "url": "git+https://github.com/jint2020/dsh-claude-legacy.git",
     "directory": "."
   },
   "bugs": {
-    "url": "https://github.com/jint2020/claude-history-import/issues"
+    "url": "https://github.com/jint2020/dsh-claude-legacy/issues"
   },
-  "homepage": "https://github.com/jint2020/claude-history-import#readme",
+  "homepage": "https://github.com/jint2020/dsh-claude-legacy#readme",
   "private": true,
   "description": "Migrate Claude web exports into native DSH workspace sessions",
   "type": "module",
