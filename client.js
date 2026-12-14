@@ -1,10 +1,11 @@
 // Classic browser artifact for DSH's client module table. No npm install, JSX transform, or separate React runtime.
 window.__ModuleLoader__.load({
-  id: '@local/claude-history-import',
+  id: '@local/dsh-claude-legacy',
   factory(require) {
     'use strict';
     const React = require('react');
     const { createElement: h, useState, useEffect, useMemo, useRef } = React;
+    // Stable section id and API prefix are kept so existing archives and routes still resolve.
     const ID = 'claude-history-import';
     const NS = 'claudeHistoryImport';
     // Tuple values are [Chinese, English]. Other locales use DSH's English fallback.

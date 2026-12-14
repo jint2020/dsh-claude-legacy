@@ -1,6 +1,6 @@
 {
-  "name": "@local/claude-history-import",
-  "version": "0.2.2",
+  "name": "@local/dsh-claude-legacy",
+  "version": "1.0.0",
   "license": "MIT",
   "repository": {
     "type": "git",

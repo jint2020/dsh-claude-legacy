@@ -6,6 +6,7 @@ import { createImporter } from './host/core.js'
 import { registerRoutes } from './host/routes.js'
 import { sha } from './host/store.js'
 
+// Stable plugin identity for existing profiles; the npm package id changed.
 export const name = 'claude-history-import'
 // sessionData creates sessions (DSH 0.3); sessionQuery re-reads a written log to prove it opens.
 export const inject = ['connection', 'sessions', 'sessionData', 'sessionPersistence', 'sessionQuery', 'workspaceRegistry']

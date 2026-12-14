@@ -50,10 +50,14 @@ jobs:
           echo "Releasing $TAG"
       - name: Pack the plugin
         run: |
-          # npm names the archive after the package name and version; derive the
-          # same name instead of depending on npm's output format.
-          FILE="$(node -p "const p = require('./package.json'); p.name.replace('@', '').replace('/', '-') + '-' + p.version + '.tgz'")"
+          # npm prefixes scoped packages with "local-"; publish a clean archive
+          # named after the repository instead.
+          VERSION="$(node -p "require('./package.json').version")"
+          FILE="dsh-claude-legacy-$VERSION.tgz"
           npm pack --ignore-scripts
+          PACKED="$(ls -1 *.tgz | head -1)"
+          test -n "$PACKED"
+          if [ "$PACKED" != "$FILE" ]; then mv "$PACKED" "$FILE"; fi
           test -f "$FILE"
           echo "FILE=$FILE" >> "$GITHUB_ENV"
       - name: Publish the release
